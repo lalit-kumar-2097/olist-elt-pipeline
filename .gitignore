@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.env
+*.venv
+env/
+venv/
+etl_env/
+airflow_env/
+dbt_env/
+
+# Airflow
+logs/
+airflow.db
+*.log
+
+# dbt
+target/
+dbt_packages/
+
+# ETL large data
+raw_files/
+raw_data/
+silver_layer_files/
+null_handling_cleaned_files/
+olist_raw_data/
+
+# Mac OS
+.DS_Store

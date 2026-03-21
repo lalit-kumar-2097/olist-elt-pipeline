@@ -1,0 +1,81 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "One row per order. Central fact table with delivery metrics and data quality flags."
+    columns:
+      - name: order_id
+        description: "Primary key"
+        tests:
+          - not_null
+          - unique
+      - name: customer_key
+        description: "FK to dim_customers"
+      - name: purchase_date_key
+        description: "FK to dim_date — order purchase date"
+      - name: order_status
+        description: "Final order status"
+      - name: item_count
+        description: "Number of items in the order"
+      - name: order_total_value
+        description: "Sum of price + freight for all items"
+      - name: delivery_days
+        description: "Days from purchase to delivery"
+      - name: delay_days
+        description: "Positive = late, negative = early vs estimate"
+
+  - name: fct_order_items
+    description: "One row per order line item. Grain is order_id + order_item_id."
+    columns:
+      - name: order_id
+        description: "FK to fct_orders"
+        tests:
+          - not_null
+      - name: order_item_id
+        description: "Line item sequence within an order"
+        tests:
+          - not_null
+      - name: product_key
+        description: "FK to dim_products"
+      - name: seller_key
+        description: "FK to dim_sellers"
+      - name: price
+        description: "Item price"
+      - name: freight_value
+        description: "Freight cost for this item"
+      - name: total_item_value
+        description: "price + freight_value"
+
+  - name: fct_payments
+    description: "One row per payment record. An order can have multiple payment rows."
+    columns:
+      - name: order_id
+        description: "FK to fct_orders"
+        tests:
+          - not_null
+      - name: payment_sequential
+        description: "Sequence number when order has multiple payments"
+      - name: payment_type
+        description: "credit_card, boleto, voucher, debit_card"
+      - name: payment_installments
+        description: "Number of installments chosen"
+      - name: payment_value
+        description: "Payment amount"
+
+  - name: fct_reviews
+    description: "One row per review. Includes response time metric."
+    columns:
+      - name: review_id
+        description: "Primary key"
+        tests:
+          - not_null
+      - name: order_id
+        description: "FK to fct_orders"
+      - name: customer_key
+        description: "FK to dim_customers"
+      - name: review_date_key
+        description: "FK to dim_date"
+      - name: review_score
+        description: "1-5 satisfaction score"
+      - name: review_response_days
+        description: "Days between survey sent and answer received"

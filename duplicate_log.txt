@@ -1,0 +1,9 @@
+Removed 0 duplicates from customers at 2026-03-20T13:01:19.969302+00:00
+Removed 261831 duplicates from geolocation at 2026-03-20T13:01:21.080629+00:00
+Removed 0 duplicates from order_items at 2026-03-20T13:01:21.310586+00:00
+Removed 0 duplicates from order_payments at 2026-03-20T13:01:21.412670+00:00
+Removed 0 duplicates from order_reviews at 2026-03-20T13:01:21.619619+00:00
+Removed 0 duplicates from orders at 2026-03-20T13:01:21.952838+00:00
+Removed 0 duplicates from product_category_name_translation at 2026-03-20T13:01:21.956901+00:00
+Removed 0 duplicates from products at 2026-03-20T13:01:22.002736+00:00
+Removed 0 duplicates from sellers at 2026-03-20T13:01:22.009727+00:00

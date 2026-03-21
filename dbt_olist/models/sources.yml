@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: staging
+    database: OLIST
+    schema: STAGING
+    tables:
+      - name: ORDERS
+      - name: CUSTOMERS
+      - name: GEOLOCATION
+      - name: ORDER_ITEMS
+      - name: ORDER_PAYMENTS
+      - name: ORDER_REVIEWS
+      - name: PRODUCTS
+      - name: PRODUCT_CATEGORY_NAME_TRANSLATION
+      - name: SELLERS
+
+
+      
+
+
