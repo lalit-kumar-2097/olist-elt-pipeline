@@ -1,3 +1,10 @@
+{{
+    config(
+        materialized='table',
+        schema='staging'
+    )
+}}
+
 WITH raw_data AS (
     SELECT * FROM {{ source('staging', 'ORDER_REVIEWS') }}    
 ),
