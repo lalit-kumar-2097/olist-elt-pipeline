@@ -135,8 +135,8 @@ dbt test
 
 ## 🔗 Links
 
-[* **GitHub Repository:**](https://github.com/lalit-kumar-2097/olist-elt-pipeline)
-[* **Live Dashboard:**](https://public.tableau.com/app/profile/lalit5642)
+[* **GitHub Repository**](https://github.com/lalit-kumar-2097/olist-elt-pipeline)
+| [* **Live Dashboard**](https://public.tableau.com/app/profile/lalit5642)
 
 ---
 
